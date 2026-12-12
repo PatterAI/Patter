@@ -29,9 +29,9 @@ export interface GeminiCascadeOptions {
   apiKey?: string;
   /** Prebuilt TTS voice name. Defaults to `Kore`. */
   voice?: string;
-  /** Gemini Live model (STT+brain leg, TEXT modality). Defaults to `gemini-3.1-flash-live-preview`. */
+  /** Gemini Live model (STT+brain leg, TEXT modality). Defaults to `gemini-3.8-live`. */
   liveModel?: string;
-  /** Gemini TTS model (voice synthesis leg). Defaults to `gemini-3.1-flash-tts-preview`. */
+  /** Gemini TTS model (voice synthesis leg). Defaults to `gemini-3.8-flash-tts`. */
   ttsModel?: string;
 }
 
@@ -57,7 +57,7 @@ export class GeminiCascade {
     }
     this.apiKey = key;
     this.voice = opts.voice ?? 'Kore';
-    this.liveModel = opts.liveModel ?? 'gemini-3.1-flash-live-preview';
-    this.ttsModel = opts.ttsModel ?? 'gemini-3.1-flash-tts-preview';
+    this.liveModel = opts.liveModel ?? 'gemini-3.8-live';
+    this.ttsModel = opts.ttsModel ?? 'gemini-3.8-flash-tts';
   }
 }

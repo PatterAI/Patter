@@ -124,8 +124,8 @@ export class GeminiCascadeAdapter {
 
   constructor(apiKey: string, options: GeminiCascadeAdapterOptions = {}) {
     this.apiKey = apiKey;
-    this.liveModel = options.model ?? 'gemini-3.1-flash-live-preview';
-    this.ttsModel = options.ttsModel ?? 'gemini-3.1-flash-tts-preview';
+    this.liveModel = options.model ?? 'gemini-3.8-live';
+    this.ttsModel = options.ttsModel ?? 'gemini-3.8-flash-tts';
     this.voice = options.voice ?? 'Kore';
     this.instructions = options.instructions ?? '';
     this.temperature = options.temperature ?? 0.8;

@@ -50,6 +50,8 @@ const MULAW_FRAME_BYTES = 160;
 const INBOUND_GAIN = 2;
 
 /** Model ID for Gemini 3.1 Flash Live (audio-in → audio-out, emotion-aware). */
+export const GEMINI_LIVE_3_8 = 'gemini-3.8-live';
+/** @deprecated Retired November 17, 2026; use `GEMINI_LIVE_3_8` (`gemini-3.8-live`). */
 export const GEMINI_LIVE_3_1_FLASH_PREVIEW = 'gemini-3.1-flash-live-preview';
 
 /**

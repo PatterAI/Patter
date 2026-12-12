@@ -1,5 +1,9 @@
 ## Unreleased
 
+### Changed
+
+- **Migrated retired Gemini Live/TTS defaults (`gemini-3.1-flash-live-preview`, `gemini-3.1-flash-tts-preview`)** to `gemini-3.8-live` and `gemini-3.8-flash-tts` across `GeminiCascade`, `GeminiTTS`, `pricing.ts`, and `GeminiLiveModel` / `GEMINI_LIVE_3_8` in both SDKs (keeping the deprecated constants as aliases for backward compatibility).
+
 ### Added
 
 - **xAI (Grok) voice catalog wired into both SDKs** — the 26 built-in Grok

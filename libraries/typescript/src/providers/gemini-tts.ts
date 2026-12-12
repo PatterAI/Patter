@@ -30,13 +30,13 @@ export class GeminiTTS {
   /**
    * @param apiKey Google Generative Language API key.
    * @param voice Prebuilt TTS voice name (default `Kore`).
-   * @param model TTS model (default `gemini-3.1-flash-tts-preview`).
+   * @param model TTS model (default `gemini-3.8-flash-tts`).
    * @param targetSampleRate Output PCM rate: 8000 or 16000 (default 16000).
    */
   constructor(
     private readonly apiKey: string,
     private readonly voice: string = 'Kore',
-    private readonly model: string = 'gemini-3.1-flash-tts-preview',
+    private readonly model: string = 'gemini-3.8-flash-tts',
     private readonly targetSampleRate: number = DEFAULT_TARGET_SR,
   ) {
     if (targetSampleRate !== 8000 && targetSampleRate !== 16000) {

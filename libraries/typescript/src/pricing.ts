@@ -279,6 +279,8 @@ export const DEFAULT_PRICING: Record<string, ProviderPricing> = {
     unit: PricingUnit.THOUSAND_CHARS,
     price: 0.034,
     models: {
+      'gemini-3.8-flash-tts': { price: 0.034 },
+      'gemini-3.8-flash-lite-tts': { price: 0.017 },
       'gemini-3.1-flash-tts-preview': { price: 0.034 },
     },
   },
@@ -418,6 +420,19 @@ export const DEFAULT_PRICING: Record<string, ProviderPricing> = {
     text_output_per_token: 0.0000025,   // $2.50 per 1M text output tokens
     models: {
       // Live STT+brain leg (TEXT modality — no audio output from this leg).
+      'gemini-3.8-live': {
+        text_input_per_token: 0.00000030,
+        text_output_per_token: 0.0000025,
+      },
+      // TTS voice-synthesis leg: text in → audio out.
+      'gemini-3.8-flash-tts': {
+        text_input_per_token: 0.0000010,
+        audio_output_per_token: 0.000020,
+      },
+      'gemini-3.8-flash-lite-tts': {
+        text_input_per_token: 0.0000005,
+        audio_output_per_token: 0.000010,
+      },
       'gemini-3.1-flash-live-preview': {
         text_input_per_token: 0.00000030,
         text_output_per_token: 0.0000025,
@@ -752,6 +767,7 @@ export const llmPricing: Record<string, Record<string, LlmModelPricing>> = {
     'gemini-2.5-pro': { input: 1.25, output: 10.0 },
     'gemini-2.5-flash': { input: 0.30, output: 2.50 },
     'gemini-live-2.5-flash-native-audio': { input: 0.30, output: 2.50 },
+    'gemini-3.8-live': { input: 0.30, output: 2.50 },
     'gemini-3.1-flash-live-preview': { input: 0.30, output: 2.50 },
   },
   groq: {

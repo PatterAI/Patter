@@ -7,14 +7,14 @@ export interface GeminiTTSOptions {
   apiKey?: string;
   /** Prebuilt voice name (default `Kore`). */
   voice?: string;
-  /** TTS model (default `gemini-3.1-flash-tts-preview`). */
+  /** TTS model (default `gemini-3.8-flash-tts`). */
   model?: string;
   /** Output PCM rate: 8000 or 16000 (default 16000). */
   targetSampleRate?: number;
 }
 
 /**
- * Gemini TTS (`gemini-3.1-flash-tts-preview`).
+ * Gemini TTS (`gemini-3.8-flash-tts`).
  *
  * @example
  * ```ts
@@ -33,6 +33,6 @@ export class TTS extends _GeminiTTS {
           "GEMINI_API_KEY / GOOGLE_API_KEY in the environment.",
       );
     }
-    super(key, opts.voice ?? "Kore", opts.model ?? "gemini-3.1-flash-tts-preview", opts.targetSampleRate ?? 16000);
+    super(key, opts.voice ?? "Kore", opts.model ?? "gemini-3.8-flash-tts", opts.targetSampleRate ?? 16000);
   }
 }
