@@ -272,13 +272,17 @@ export const DEFAULT_PRICING: Record<string, ProviderPricing> = {
       'inworld-tts-1.5-mini': { price: 0.015 },
     },
   },
-  // Gemini TTS (gemini-3.1-flash-tts-preview). Output audio ~$20/1M audio
+  // Gemini TTS. gemini-3.1-flash-tts-preview: output audio ~$20/1M audio
   // tokens (~25 tok/sec) + ~$1/1M text input ≈ ~$0.034 per 1K chars spoken.
-  // Preview pricing — verify before GA.
+  // gemini-3.8-flash-tts ($18/1M audio out) and gemini-3.8-flash-lite-tts
+  // ($12/1M audio out), both $1/1M text in, scale the same estimate. Rates are
+  // Google's standard paid list prices from 2027 (half price through 2026).
   gemini_tts: {
     unit: PricingUnit.THOUSAND_CHARS,
     price: 0.034,
     models: {
+      'gemini-3.8-flash-tts': { price: 0.031 },
+      'gemini-3.8-flash-lite-tts': { price: 0.020 },
       'gemini-3.1-flash-tts-preview': { price: 0.034 },
     },
   },
@@ -410,14 +414,32 @@ export const DEFAULT_PRICING: Record<string, ProviderPricing> = {
   // Sources: Google AI Studio pricing page (verified 2026-06-18).
   //   gemini-3.1-flash-live-preview: $0.30/M text input, $2.50/M text output.
   //   gemini-3.1-flash-tts-preview:  $1.00/M text input, $20.00/M audio output.
+  // Gemini 3.8 rates: Google AI Studio pricing page (verified 2026-12-14),
+  // standard paid list prices (the TTS models are half price through 2026).
+  //   gemini-3.8-live:           $0.75/M text input, $4.50/M text output.
+  //   gemini-3.8-flash-tts:      $1.00/M text input, $18.00/M audio output.
+  //   gemini-3.8-flash-lite-tts: $1.00/M text input, $12.00/M audio output.
   // Provider defaults represent the Live leg; TTS leg rates are per-model.
   gemini_cascade: {
     unit: PricingUnit.TOKEN,
-    // Live leg defaults (gemini-3.1-flash-live-preview): text in/out only.
-    text_input_per_token: 0.00000030,   // $0.30 per 1M text input tokens
-    text_output_per_token: 0.0000025,   // $2.50 per 1M text output tokens
+    // Live leg defaults (gemini-3.8-live): text in/out only.
+    text_input_per_token: 0.00000075,   // $0.75 per 1M text input tokens
+    text_output_per_token: 0.0000045,   // $4.50 per 1M text output tokens
     models: {
       // Live STT+brain leg (TEXT modality — no audio output from this leg).
+      'gemini-3.8-live': {
+        text_input_per_token: 0.00000075,
+        text_output_per_token: 0.0000045,
+      },
+      // TTS voice-synthesis leg: text in → audio out.
+      'gemini-3.8-flash-tts': {
+        text_input_per_token: 0.0000010,
+        audio_output_per_token: 0.000018,
+      },
+      'gemini-3.8-flash-lite-tts': {
+        text_input_per_token: 0.0000010,
+        audio_output_per_token: 0.000012,
+      },
       'gemini-3.1-flash-live-preview': {
         text_input_per_token: 0.00000030,
         text_output_per_token: 0.0000025,
@@ -752,6 +774,7 @@ export const llmPricing: Record<string, Record<string, LlmModelPricing>> = {
     'gemini-2.5-pro': { input: 1.25, output: 10.0 },
     'gemini-2.5-flash': { input: 0.30, output: 2.50 },
     'gemini-live-2.5-flash-native-audio': { input: 0.30, output: 2.50 },
+    'gemini-3.8-live': { input: 0.75, output: 4.50 },
     'gemini-3.1-flash-live-preview': { input: 0.30, output: 2.50 },
   },
   groq: {

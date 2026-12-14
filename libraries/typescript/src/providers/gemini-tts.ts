@@ -1,7 +1,7 @@
 /**
  * Gemini TTS adapter for Patter pipeline mode.
  *
- * Wraps Google's `gemini-3.1-flash-tts-preview` speech model via
+ * Wraps Google's `gemini-3.8-flash-tts` speech model (by default) via
  * `@google/genai` `generateContentStream`. Streams PCM L16 24 kHz and
  * resamples to the pipeline's expected 16 kHz (the stream handler does the
  * final 16k→8k mulaw step for the carrier).
@@ -30,13 +30,13 @@ export class GeminiTTS {
   /**
    * @param apiKey Google Generative Language API key.
    * @param voice Prebuilt TTS voice name (default `Kore`).
-   * @param model TTS model (default `gemini-3.1-flash-tts-preview`).
+   * @param model TTS model (default `gemini-3.8-flash-tts`).
    * @param targetSampleRate Output PCM rate: 8000 or 16000 (default 16000).
    */
   constructor(
     private readonly apiKey: string,
     private readonly voice: string = 'Kore',
-    private readonly model: string = 'gemini-3.1-flash-tts-preview',
+    private readonly model: string = 'gemini-3.8-flash-tts',
     private readonly targetSampleRate: number = DEFAULT_TARGET_SR,
   ) {
     if (targetSampleRate !== 8000 && targetSampleRate !== 16000) {
