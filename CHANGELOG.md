@@ -2,7 +2,7 @@
 
 ### Changed
 
-- **Migrated retired Gemini Live/TTS defaults (`gemini-3.1-flash-live-preview`, `gemini-3.1-flash-tts-preview`)** to `gemini-3.8-live` and `gemini-3.8-flash-tts` across `GeminiCascade`, `GeminiTTS`, `pricing.ts`, and `GeminiLiveModel` / `GEMINI_LIVE_3_8` in both SDKs (keeping the deprecated constants as aliases for backward compatibility).
+- **Migrated deprecated Gemini Live/TTS defaults (`gemini-3.1-flash-live-preview`, `gemini-3.1-flash-tts-preview`)** to `gemini-3.8-live` and `gemini-3.8-flash-tts` across `GeminiCascade` and `GeminiTTS`, with Gemini 3.8 rates in `pricing.ts` and a new `GeminiLiveModel.LIVE_3_8` / `GEMINI_LIVE_3_8` constant in both SDKs (the 3.1 constants stay, marked deprecated, for backward compatibility).
 
 ### Added
 

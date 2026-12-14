@@ -127,7 +127,7 @@ export {
 export { TestSession } from "./test-mode";
 export { ElevenLabsConvAIAdapter } from "./providers/elevenlabs-convai";
 export { OpenAIRealtimeAdapter } from "./providers/openai-realtime";
-export { GeminiLiveAdapter, GEMINI_DEFAULT_INPUT_SR, GEMINI_DEFAULT_OUTPUT_SR, GEMINI_LIVE_3_1_FLASH_PREVIEW } from "./providers/gemini-live";
+export { GeminiLiveAdapter, GEMINI_DEFAULT_INPUT_SR, GEMINI_DEFAULT_OUTPUT_SR, GEMINI_LIVE_3_8, GEMINI_LIVE_3_1_FLASH_PREVIEW } from "./providers/gemini-live";
 export type { GeminiLiveEventHandler } from "./providers/gemini-live";
 export { GeminiCascadeAdapter } from "./providers/gemini-cascade";
 export type { GeminiCascadeEventHandler, GeminiCascadeAdapterOptions } from "./providers/gemini-cascade";

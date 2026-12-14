@@ -16,7 +16,7 @@
  *
  * const phone = new Patter({ carrier: new Twilio(), phoneNumber: "+1..." });
  * const agent = phone.agent({
- *   engine: new GeminiLive({ voice: "Puck", model: "gemini-3.1-flash-live-preview" }),
+ *   engine: new GeminiLive({ voice: "Puck", model: "gemini-3.8-live" }),
  *   systemPrompt: "You are a friendly receptionist.",
  *   firstMessage: "Hello! How can I help?",
  * });

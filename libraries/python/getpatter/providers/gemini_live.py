@@ -29,7 +29,8 @@ class GeminiLiveModel(StrEnum):
 
     NATIVE_AUDIO_PREVIEW_09_2025 = "gemini-2.5-flash-native-audio-preview-09-2025"
     LIVE_3_8 = "gemini-3.8-live"
-    # Deprecated: retired November 17, 2026; use LIVE_3_8 ("gemini-3.8-live").
+    # Deprecated by Google (https://ai.google.dev/gemini-api/docs/deprecations);
+    # use LIVE_3_8 ("gemini-3.8-live").
     LIVE_3_1_FLASH_PREVIEW = "gemini-3.1-flash-live-preview"
     LIVE_2_5_FLASH_PREVIEW = "gemini-live-2.5-flash-preview"
     LIVE_2_0_FLASH_EXP = "gemini-2.0-flash-exp"

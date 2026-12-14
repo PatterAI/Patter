@@ -2,8 +2,11 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import {
   GeminiLiveAdapter,
   GEMINI_LIVE_3_1_FLASH_PREVIEW,
+  GEMINI_LIVE_3_8,
   geminiRequiresV1Alpha,
 } from '../src/providers/gemini-live';
+import { GEMINI_LIVE_3_8 as PUBLIC_GEMINI_LIVE_3_8 } from '../src/index';
+import { GeminiCascade } from '../src/engines/gemini-cascade';
 
 // [mocked] GeminiLiveAdapter — Phase-2 fixes: thinking-leak suppression,
 // gemini-3.1-flash-live-preview apiVersion selection, and actionable connect
@@ -213,6 +216,15 @@ describe('[mocked] GeminiLiveAdapter — apiVersion selection (issue: 3.1 sessio
     // Retired half-cascade live models stayed on v1beta — must NOT match.
     expect(geminiRequiresV1Alpha('gemini-2.0-flash-live-001')).toBe(false);
     expect(geminiRequiresV1Alpha('gemini-2.5-flash')).toBe(false);
+    // Gemini 3.8 Live is served on v1beta (the SDK default).
+    expect(geminiRequiresV1Alpha(GEMINI_LIVE_3_8)).toBe(false);
+  });
+
+  it('exports GEMINI_LIVE_3_8 publicly and defaults GeminiCascade to the 3.8 models', () => {
+    expect(PUBLIC_GEMINI_LIVE_3_8).toBe('gemini-3.8-live');
+    const cascade = new GeminiCascade({ apiKey: 'test-key' });
+    expect(cascade.liveModel).toBe('gemini-3.8-live');
+    expect(cascade.ttsModel).toBe('gemini-3.8-flash-tts');
   });
 
   it('selects v1alpha for native-audio models', async () => {

@@ -1,7 +1,7 @@
 /**
  * Gemini TTS adapter for Patter pipeline mode.
  *
- * Wraps Google's `gemini-3.1-flash-tts-preview` speech model via
+ * Wraps Google's `gemini-3.8-flash-tts` speech model (by default) via
  * `@google/genai` `generateContentStream`. Streams PCM L16 24 kHz and
  * resamples to the pipeline's expected 16 kHz (the stream handler does the
  * final 16k→8k mulaw step for the carrier).
